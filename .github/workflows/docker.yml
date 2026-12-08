@@ -38,9 +38,11 @@ jobs:
             -p 8001:8000 \
             "$IMAGE:$GITHUB_SHA"
 
-          curl --fail \
+          curl --fail --silent --show-error \
+            --connect-timeout 2 \
+            --max-time 5 \
             --retry 10 \
-            --retry-connrefused \
+            --retry-all-errors \
             --retry-delay 2 \
             http://localhost:8001/predict
 
@@ -72,6 +74,10 @@ jobs:
             "$IMAGE:latest"
 
           docker push "$IMAGE:latest"
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs model-server || true
 
       # 7. Clean up
       - name: Cleanup
