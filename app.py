@@ -4,4 +4,4 @@ app = FastAPI()
 
 @app.get("/predict")
 def predict():
-    return {"prediction": "Hello from my model"}
+    return {"prediction": "Hello from GitHub Actions!"}
