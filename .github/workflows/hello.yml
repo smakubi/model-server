@@ -1,0 +1,31 @@
+
+name: My First Workflow
+
+on:
+  push:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say hello
+        run: echo "Hello Samwel!"
+
+      - name: Who am I?
+        run: whoami
+
+      - name: What computer is this?
+        run: uname -a
+
+      - name: Where am I?
+        run: pwd
+
+      - name: Check installed software
+        run: |
+          python --version
+          docker --version
+          git --version
